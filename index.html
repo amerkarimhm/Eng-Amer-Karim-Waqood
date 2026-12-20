@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وقود — حاسبة تكلفة السفر بالبنزين | Eng Amer Karim · AK125</title>
+<meta name="description" content="وقود: احسب تكلفة أي مشوار بالعربية من المسافة واستهلاك العربية وسعر اللتر، وشوف اللترات المطلوبة والتكلفة لكل كيلومتر ونصيب كل راكب. أداة من Eng Amer Karim · AK125.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Software Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0a0a0b; --bg2:#111214; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --ink:#f0f1f3; --mut:#9aa0a8; --acc:#ffc857; --acc2:#7bd389; --warn:#ff8f6b;
+  --r:18px; --mx:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1000px 560px at 84% -6%,rgba(255,200,87,.14),transparent 60%),
+             radial-gradient(820px 500px at 4% 12%,rgba(123,211,137,.10),transparent 58%),
+             linear-gradient(180deg,var(--bg),var(--bg2) 58%,#08080a);
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(10,10,11,.82);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700}
+.brand .badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--acc),#e0a52c);color:#2a1c02;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(255,200,87,.24)}
+.brand small{display:block;color:var(--mut);font-weight:500;font-size:11px;letter-spacing:1.4px}
+nav.main{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid transparent}
+nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line);text-decoration:none}
+.snd{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 13px;cursor:pointer}
+.snd:hover{color:var(--ink);border-color:rgba(255,200,87,.5)}
+.snd .dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.snd.off .dot{background:#5d6b66}
+section{padding:58px 0;scroll-margin-top:78px}
+h1{font-size:clamp(29px,4.5vw,50px);line-height:1.2;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(22px,2.8vw,31px);margin:0 0 10px;font-weight:800}
+h3{font-size:17px;margin:0 0 10px}
+p.lead{color:var(--mut);font-size:clamp(15px,1.7vw,17.5px);line-height:1.85;max-width:64ch;margin:0 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--acc);border:1px solid rgba(255,200,87,.32);background:rgba(255,200,87,.09);padding:6px 13px;border-radius:999px;margin-bottom:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-top:46px}
+.road{position:relative;height:320px;border-radius:26px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,#141518,#0b0c0e)}
+.road .sky{position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,#1b1d24,#12141a)}
+.road .lane{position:absolute;left:0;right:0;bottom:56px;height:3px;background:repeating-linear-gradient(90deg,#ffc857 0 26px,transparent 26px 58px);animation:move 1.4s linear infinite}
+@keyframes move{to{background-position:-84px 0}}
+.road .car{position:absolute;bottom:64px;left:8%;font-size:38px;animation:drive 6s ease-in-out infinite}
+@keyframes drive{0%,100%{left:6%}50%{left:74%}}
+.road .cap{position:absolute;inset-inline-start:20px;top:16px;font-size:12.5px;color:var(--mut)}
+.road .tot{position:absolute;inset-inline-end:20px;bottom:20px;font-size:20px;font-weight:800;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px}
+.card .k{font-size:12.5px;color:var(--mut);margin-bottom:7px}
+.card .v{font-size:20px;font-weight:800;line-height:1.3}
+.card .v small{font-size:11.5px;color:var(--mut);font-weight:600}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+label.f{display:block;margin-bottom:14px}
+label.f span{display:block;font-size:13px;color:var(--mut);margin-bottom:7px}
+input[type=number]{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font-size:15px;font-family:inherit;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:rgba(255,200,87,.6);box-shadow:0 0 0 3px rgba(255,200,87,.12)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(140deg,var(--acc),#e0a52c);color:#2a1c02;box-shadow:0 8px 22px rgba(255,200,87,.2);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(255,200,87,.55);color:var(--acc)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.seg button.on{color:#2a1c02;background:linear-gradient(140deg,var(--acc),#e0a52c);border-color:transparent;font-weight:700}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:14.5px}
+.stat:last-child{border-bottom:0}
+.stat .m{color:var(--mut)}
+.big{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(123,211,137,.4);color:var(--acc2);background:rgba(123,211,137,.08)}
+.tip{background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.26);border-radius:14px;padding:13px 15px;font-size:14px;color:#f7e9c6;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--mut);font-weight:600;font-size:12.5px}
+td.num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px;margin-top:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .road{height:270px;order:-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  nav.main{display:none}
+  .top .wrap{height:60px}
+  section{padding:44px 0}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card .v{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="badge">AK</div>
+      <div>Eng Amer Karim<small>AK125</small></div>
+    </div>
+    <nav class="main">
+      <a href="#calc">الحاسبة</a>
+      <a href="#compare">مقارنة</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" type="button" aria-label="تشغيل أو إيقاف الصوت"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" id="top">
+    <div>
+      <span class="eyebrow">وقود · تكلفة المشوار بالأرقام</span>
+      <h1>المشوار بكام؟<br>احسبها قبل ما تتحرك.</h1>
+      <p class="lead">
+        دخّل المسافة واستهلاك عربيتك وسعر اللتر، ووقود يقولك اللترات المطلوبة والتكلفة الكاملة،
+        وتكلفة الكيلومتر، ونصيب كل راكب لو كنتم مجموعة.
+      </p>
+      <div class="cards">
+        <div class="card"><div class="k">اللترات</div><div class="v" id="cLiters">0 <small>لتر</small></div></div>
+        <div class="card"><div class="k">التكلفة</div><div class="v" id="cCost">0 <small>ج.م</small></div></div>
+        <div class="card"><div class="k">تكلفة الكيلومتر</div><div class="v" id="cPerKm">0 <small>ج.م</small></div></div>
+        <div class="card"><div class="k">نصيب الراكب</div><div class="v" id="cShare">0 <small>ج.م</small></div></div>
+      </div>
+    </div>
+    <div class="road" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="cap">التكلفة بتتحسب من المسافة × استهلاك العربية × سعر اللتر</div>
+      <div class="lane"></div>
+      <div class="car">🚗</div>
+      <div class="tot" id="roadTot">—</div>
+    </div>
+  </section>
+</div>
+<div class="wrap">
+  <section id="calc">
+    <h2>الحاسبة</h2>
+    <div class="grid2">
+      <div class="panel">
+        <div class="seg">
+          <button id="modeOne" class="on" type="button">ذهاب بس</button>
+          <button id="modeRound" type="button">ذهاب وعودة</button>
+        </div>
+        <label class="f"><span>المسافة (كم)</span><input type="number" id="distIn" min="0" step="1" value="200"></label>
+        <label class="f"><span>استهلاك العربية (لتر لكل 100 كم)</span><input type="number" id="consIn" min="1" step="0.5" value="8"></label>
+        <label class="f"><span>سعر اللتر (ج.م)</span><input type="number" id="priceIn" min="0" step="0.25" value="15"></label>
+        <label class="f"><span>عدد الركاب (معاك)</span><input type="number" id="passIn" min="1" step="1" value="4"></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="calcBtn" type="button">احسب</button>
+          <button class="btn ghost sm" id="resetBtn" type="button">رجّع المثال</button>
+        </div>
+        <div class="tip" style="margin-top:14px">سعر اللتر هنا قيمة افتراضية تقدر تعدّلها — الأسعار بتختلف من مكان لمكان وبتتغير، فاكتب السعر اللي انت شايفه.</div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div class="big" id="bCost">0 ج.م</div>
+          <span class="pill" id="bPill">—</span>
+        </div>
+        <div class="stat"><span class="m">المسافة الكلية</span><b id="bKm">0 كم</b></div>
+        <div class="stat"><span class="m">اللترات المطلوبة</span><b id="bLiters">0 لتر</b></div>
+        <div class="stat"><span class="m">تكلفة الكيلومتر</span><b id="bPerKm">0 ج.م</b></div>
+        <div class="stat"><span class="m">نصيب كل راكب</span><b id="bShare">0 ج.م</b></div>
+        <div class="stat"><span class="m">التكلفة لكل راكب/كم</span><b id="bShareKm">0 ج.م</b></div>
+        <div id="bTip" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>مقارنة</h2>
+    <p class="lead">نفس المسافة على استهلاكات مختلفة — بتفرق كام في المشوار الواحد وفي السنة.</p>
+    <div class="panel">
+      <table>
+        <thead><tr><th>الاستهلاك</th><th>اللترات</th><th>التكلفة</th><th>لكل راكب</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <div class="tip" style="margin-top:14px" id="cmpTip">—</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>عن المشروع</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead">
+          وقود أداة تقدير لتكلفة الوقود: اللترات = المسافة × الاستهلاك ÷ 100، والتكلفة = اللترات × سعر اللتر.
+          مش بتحسب صيانة ولا زيت ولا رسوم طرق، وأرقامها تقديرية على الأرقام اللي بتكتبها.
+        </p>
+        <p class="lead" style="margin-bottom:0">
+          كل حاجة بتتحسب في متصفحك، ومفيش أي بيانات بتتبعت أو بتتخزن.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>نصايح توفير</h3>
+        <div class="stat"><span class="m">ضغط الإطارات</span><b>بيوفر بنزين</b></div>
+        <div class="stat"><span class="m">سرعة ثابتة</span><b>أقل استهلاك</b></div>
+        <div class="stat"><span class="m">تكييف على الطريق السريع</span><b>أوفر من الشباك</b></div>
+        <div class="stat"><span class="m">وزن زيادة في الشنطة</span><b>بيزود الاستهلاك</b></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>وقود — حاسبة تكلفة السفر · 2026</div>
+    <div>Eng Amer Karim · AK125</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var muted = true;
+  var round = false;
+
+  var ac = null;
+  function ctx(){
+    if(muted) return null;
+    if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function beep(f, d){
+    var a = ctx(); if(!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(f || 560, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.1));
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + (d || 0.1) + 0.02);
+  }
+
+  function setT(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
+  function n(v){ v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+  function money(v){ return (Math.round((Number(v) || 0) * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+
+  function read(){
+    var dist = n(document.getElementById("distIn").value);
+    var cons = n(document.getElementById("consIn").value);
+    var price = n(document.getElementById("priceIn").value);
+    var pass = Math.max(1, Math.round(n(document.getElementById("passIn").value)) || 1);
+    return { dist: dist, cons: cons, price: price, pass: pass, round: round };
+  }
+
+  function compute(o){
+    o = o || read();
+    var km = o.round ? o.dist * 2 : o.dist;
+    var liters = km * o.cons / 100;
+    var cost = liters * o.price;
+    return {
+      km: Math.round(km * 100) / 100,
+      liters: Math.round(liters * 100) / 100,
+      cost: Math.round(cost * 100) / 100,
+      perKm: km > 0 ? Math.round((cost / km) * 10000) / 10000 : 0,
+      share: Math.round((cost / o.pass) * 100) / 100,
+      sharePerKm: km > 0 ? Math.round((cost / o.pass / km) * 10000) / 10000 : 0,
+      passengers: o.pass, consumption: o.cons, price: o.price
+    };
+  }
+
+  function render(){
+    var r = compute();
+    document.getElementById("cLiters").innerHTML = money(r.liters) + " <small>لتر</small>";
+    document.getElementById("cCost").innerHTML = money(r.cost) + " <small>ج.م</small>";
+    document.getElementById("cPerKm").innerHTML = money(r.perKm) + " <small>ج.م</small>";
+    document.getElementById("cShare").innerHTML = money(r.share) + " <small>ج.م</small>";
+    setT("roadTot", money(r.cost) + " ج.م");
+    setT("bCost", money(r.cost) + " ج.م");
+    setT("bKm", money(r.km) + " كم");
+    setT("bLiters", money(r.liters) + " لتر");
+    setT("bPerKm", money(r.perKm) + " ج.م");
+    setT("bShare", money(r.share) + " ج.م");
+    setT("bShareKm", money(r.sharePerKm) + " ج.م");
+    var pill = document.getElementById("bPill");
+    pill.textContent = round ? "ذهاب وعودة" : "ذهاب بس";
+
+    var tip = document.getElementById("bTip");
+    if(r.km <= 0 || r.consumption <= 0){
+      tip.innerHTML = '<div class="tip">اكتب مسافة واستهلاك أكبر من صفر.</div>';
+    } else {
+      tip.innerHTML = '<div class="tip">' + money(r.km) + ' كم × ' + r.consumption + ' لتر/100 كم = ' + money(r.liters) +
+        ' لتر، وبسعر ' + money(r.price) + ' ج.م للتر = ' + money(r.cost) + ' ج.م. لو كنتم ' + r.passengers +
+        ' راكب، كل واحد ' + money(r.share) + ' ج.م.</div>';
+    }
+    renderCompare(r);
+  }
+
+  function renderCompare(r){
+    var body = document.getElementById("cmpBody");
+    body.innerHTML = "";
+    var list = [5, 7, 9, 12, 15];
+    list.forEach(function(c){
+      var o = { dist: n(document.getElementById("distIn").value), cons: c, price: n(document.getElementById("priceIn").value), pass: Math.max(1, Math.round(n(document.getElementById("passIn").value)) || 1), round: round };
+      var x = compute(o);
+      var tr = document.createElement("tr");
+      if(Math.abs(c - r.consumption) < 0.01) tr.style.background = "rgba(255,200,87,.08)";
+      tr.innerHTML = '<td>' + c + ' لتر/100</td><td class="num">' + money(x.liters) + '</td><td class="num">' + money(x.cost) + ' ج.م</td><td class="num">' + money(x.share) + ' ج.م</td>';
+      body.appendChild(tr);
+    });
+    var worst = compute({ dist: n(document.getElementById("distIn").value), cons: 15, price: n(document.getElementById("priceIn").value), pass: 1, round: round });
+    var best = compute({ dist: n(document.getElementById("distIn").value), cons: 5, price: n(document.getElementById("priceIn").value), pass: 1, round: round });
+    setT("cmpTip", "الفرق بين استهلاك 5 و15 لتر/100 كم على نفس المسافة: " + money(Math.max(0, worst.cost - best.cost)) + " ج.م في المشوار.");
+  }
+
+  function setRound(v){
+    round = v;
+    document.getElementById("modeOne").classList.toggle("on", !v);
+    document.getElementById("modeRound").classList.toggle("on", v);
+    render();
+    beep(v ? 620 : 520, 0.08);
+  }
+
+  document.getElementById("modeOne").addEventListener("click", function(){ setRound(false); });
+  document.getElementById("modeRound").addEventListener("click", function(){ setRound(true); });
+  document.getElementById("calcBtn").addEventListener("click", function(){ render(); beep(700); });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    document.getElementById("distIn").value = 200;
+    document.getElementById("consIn").value = 8;
+    document.getElementById("priceIn").value = 15;
+    document.getElementById("passIn").value = 4;
+    setRound(false);
+    render();
+  });
+  ["distIn","consIn","priceIn","passIn"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+  });
+
+  var sndBtn = document.getElementById("sndBtn");
+  sndBtn.addEventListener("click", function(){
+    muted = !muted;
+    sndBtn.classList.toggle("off", muted);
+    document.getElementById("sndTxt").textContent = muted ? "صوت: مقفول" : "صوت: شغّال";
+    if(!muted) beep(660, 0.1);
+  });
+  sndBtn.classList.add("off");
+
+  render();
+
+  window.__waqood = {
+    set: function(o){
+      if(o && isFinite(o.distance)) document.getElementById("distIn").value = o.distance;
+      if(o && isFinite(o.consumption)) document.getElementById("consIn").value = o.consumption;
+      if(o && isFinite(o.price)) document.getElementById("priceIn").value = o.price;
+      if(o && isFinite(o.passengers)) document.getElementById("passIn").value = o.passengers;
+      if(o && typeof o.round === "boolean") setRound(o.round);
+      render();
+      return compute();
+    },
+    state: compute
+  };
+})();
+</script>
+</body>
+</html>
